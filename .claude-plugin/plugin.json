@@ -1,11 +1,11 @@
 {
   "name": "flowhawk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Production data from Flowhawk in your coding agent: incidents, errors, traces and logs by business flow, and skills to investigate an incident, fix an error and check a release.",
   "author": { "name": "Flowhawk", "url": "https://flowhawk.dev" },
-  "homepage": "https://flowhawk.dev/docs/agent.html",
+  "homepage": "https://flowhawk.dev/docs/coding-agents",
   "repository": "https://github.com/flowhawk-dev/flowhawk-plugin",
   "license": "Apache-2.0",
-  "privacyPolicyUrl": "https://flowhawk.dev/privacy.html",
+  "privacyPolicyUrl": "https://flowhawk.dev/privacy",
   "keywords": ["observability", "incidents", "errors", "traces", "logs", "mcp"]
 }

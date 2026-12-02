@@ -34,7 +34,7 @@ Everything goes through your workspace's MCP server, under your role, and every 
 
 ## Privacy
 
-The plugin sends nothing by itself. Your agent talks to your Flowhawk workspace over MCP, under the [privacy policy](https://flowhawk.dev/privacy.html).
+The plugin sends nothing by itself. Your agent talks to your Flowhawk workspace over MCP, under the [privacy policy](https://flowhawk.dev/privacy).
 
 ## Licence
 
