@@ -24,6 +24,14 @@ Then run `/mcp`, choose `flowhawk` and sign in. You act with your own role: view
 
 Copy this repository into `~/.cursor/plugins/local/flowhawk` and reload the window, or add it as a team marketplace under Dashboard > Plugins & MCPs. Sign in to the `flowhawk` MCP server when Cursor asks.
 
+**Other agents (skills only)**
+
+```
+npx skills add flowhawk-dev/flowhawk-plugin
+```
+
+This copies the four skills into agents that read `SKILL.md` files (Codex, Gemini CLI, OpenCode and others). They call Flowhawk's tools, so also add the MCP server `https://api.flowhawk.dev/mcp` to that agent and sign in.
+
 **Another workspace address**
 
 The plugin points at `https://api.flowhawk.dev/mcp`. If you run Flowhawk in your own cloud, change the address in `.mcp.json` and `mcp.json` to your API's `/mcp`.

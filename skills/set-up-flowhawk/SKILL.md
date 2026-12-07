@@ -1,6 +1,6 @@
 ---
 name: set-up-flowhawk
-description: Add Flowhawk to this repository: the SDK, the business flows this code serves, and a first check that data arrives. Use when the person asks to install, set up or instrument with Flowhawk.
+description: "Add Flowhawk to this repository: the SDK, the business flows this code serves, and a first check that data arrives. Use when the person asks to install, set up or instrument with Flowhawk."
 disable-model-invocation: true
 ---
 
