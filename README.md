@@ -24,6 +24,10 @@ Then run `/mcp`, choose `flowhawk` and sign in. You act with your own role: view
 
 Copy this repository into `~/.cursor/plugins/local/flowhawk` and reload the window, or add it as a team marketplace under Dashboard > Plugins & MCPs. Sign in to the `flowhawk` MCP server when Cursor asks.
 
+**Gemini CLI**
+
+Gemini CLI: `gemini extensions install https://github.com/flowhawk-dev/flowhawk-plugin`
+
 **Other agents (skills only)**
 
 ```

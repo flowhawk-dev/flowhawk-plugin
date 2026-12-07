@@ -1,0 +1,11 @@
+{
+  "name": "flowhawk",
+  "version": "0.1.1",
+  "description": "Observability and an on-call agent organised around your business flows: flow health, traces, logs, errors, deploy checks and incidents from OpenTelemetry.",
+  "mcpServers": {
+    "flowhawk": {
+      "httpUrl": "https://api.flowhawk.dev/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
