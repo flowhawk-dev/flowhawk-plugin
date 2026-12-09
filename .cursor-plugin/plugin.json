@@ -1,6 +1,6 @@
 {
   "name": "flowhawk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Production data from Flowhawk in your coding agent: incidents, errors, traces and logs by business flow, and skills to investigate an incident, fix an error and check a release.",
   "author": { "name": "Flowhawk", "url": "https://flowhawk.dev" },
   "homepage": "https://flowhawk.dev/docs/coding-agents",
