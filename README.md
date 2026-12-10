@@ -1,6 +1,89 @@
-# Flowhawk for coding agents
+# Flowhawk MCP server and plugin for coding agents
 
-Production data from [Flowhawk](https://flowhawk.dev) inside Claude Code, Cursor and Gemini CLI: incidents, errors, traces and logs, organised by the business flow they hit. The plugin connects your agent to your workspace's MCP server and adds four skills.
+[Flowhawk](https://flowhawk.dev) is observability on OpenTelemetry, organised around your business flows (checkout, sign-up, payout). Its remote MCP server lets a coding agent check production while it works: flow health, incidents, errors, traces, logs, metrics, and whether a deploy broke anything. Changes are proposed for a person to confirm.
+
+This repository holds the MCP server's client configuration and a plugin for Claude Code, Cursor and Gemini CLI. The server itself is hosted; you don't run anything locally.
+
+## MCP server
+
+| | |
+| --- | --- |
+| Address | `https://api.flowhawk.dev/mcp` |
+| Transport | Streamable HTTP |
+| Sign-in | OAuth in the browser, or an API key as `Authorization: Bearer <key>` |
+| Registry name | `io.github.Wimonder/flowhawk` |
+
+You need a Flowhawk workspace with telemetry in it ([sign up](https://app.flowhawk.dev)). The agent acts as you, with your role in that workspace: viewers read, editors can also propose changes.
+
+### Configure
+
+**VS Code and GitHub Copilot.** In `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "flowhawk": { "type": "http", "url": "https://api.flowhawk.dev/mcp" }
+  }
+}
+```
+
+Start the server from the file and sign in when VS Code asks. Copilot's agent mode can then use its tools. Or use [Add to VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=flowhawk&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.flowhawk.dev%2Fmcp%22%7D).
+
+**Claude Code.**
+
+```
+claude mcp add --transport http flowhawk https://api.flowhawk.dev/mcp
+```
+
+Then run `/mcp`, choose `flowhawk` and sign in. Or install the plugin below, which adds the server and four skills.
+
+**Cursor.** In `.cursor/mcp.json` or `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "flowhawk": { "url": "https://api.flowhawk.dev/mcp" }
+  }
+}
+```
+
+**Other clients.** Any client that supports remote MCP servers over streamable HTTP with OAuth works with the address above. The consent page names the workspace the connection is for.
+
+**CI and clients without a browser.** In Flowhawk, create a key for **Coding agent** under **Settings > API keys** and send it as `Authorization: Bearer <key>`. A key has a fixed role, viewer or editor.
+
+**Loading fewer tools.** The full tool list is about 13,000 tokens. Add `?toolsets=` to the address to load part of it: `https://api.flowhawk.dev/mcp?toolsets=coding` gives the 22 tools for writing and shipping code. Other sets are `incidents`, `database`, `explore`, `config`, `share`, `chat` and `custom`, joined with commas.
+
+**Self-hosted or your own cloud.** Use your API's `/mcp` address instead.
+
+### Use
+
+Ask in plain words while you code:
+
+- "Did my last deploy break anything?"
+- "Show this morning's errors in the step I just changed."
+- "Investigate the open incident and find the code that caused it."
+- "Which queries does the orders service run most, and from where?"
+- "Review this pull request against production."
+
+The main tools:
+
+| Tool | What it does |
+| --- | --- |
+| `flow_health` | Requests, failures and p95 of each business flow and step |
+| `check_release` | Whether a deploy moved a flow or brought new errors, in one call |
+| `list_issues`, `get_issue` | Grouped errors with stack traces, releases and the code they point at |
+| `get_incident`, `seen_before` | An incident with its findings, and matching runbooks and past incidents |
+| `search_traces`, `get_trace`, `search_logs` | Traces and logs, filtered by flow, step, service or text |
+| `query_metric`, `query_sql` | Metrics, and read-only SQL limited to your workspace |
+| `list_changes` | Deploys, feature flag and config changes |
+| `code_context`, `read_code` | The code behind a frame or span in your connected repositories |
+| `propose_change`, `apply_change` | Config changes (alerts, flows, dashboards) as a diff you confirm |
+
+Answers are sized to fit a conversation. A long answer ends with a cursor, and the agent calls the tool again for the next rows. Full docs: [flowhawk.dev/docs/coding-agents](https://flowhawk.dev/docs/coding-agents).
+
+## Plugin
+
+The plugin connects your agent to the MCP server above and adds four skills.
 
 | Skill | What it does |
 | --- | --- |
@@ -9,7 +92,7 @@ Production data from [Flowhawk](https://flowhawk.dev) inside Claude Code, Cursor
 | `check-release` | Whether a deploy moved a flow or brought new errors |
 | `set-up-flowhawk` | Adds the SDK and the business flows to this repository (run it yourself, the agent won't start it on its own) |
 
-## Install
+### Install
 
 **Claude Code**
 
